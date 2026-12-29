@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Basic Product Catalog</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #222222;
+            line-height: 1.5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #222222;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #eeeeee;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 15px;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #0066cc;
+            color: #ffffff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #004c99;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 36px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        /* Simple Pure CSS Category Filter */
+        input[name="cat"] {
+            display: none;
+        }
+
+        .filter-bar {
+            text-align: center;
+            margin-bottom: 26px;
+        }
+
+        .filter-bar label {
+            display: inline-block;
+            padding: 7px 16px;
+            margin: 4px;
+            background-color: #e0e0e0;
+            color: #222222;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #all:checked ~ .filter-bar label[for="all"],
+        #electronics:checked ~ .filter-bar label[for="electronics"],
+        #fashion:checked ~ .filter-bar label[for="fashion"],
+        #accessories:checked ~ .filter-bar label[for="accessories"] {
+            background-color: #0066cc;
+            color: #ffffff;
+        }
+
+        #electronics:checked ~ .product-grid .card:not(.electronics),
+        #fashion:checked ~ .product-grid .card:not(.fashion),
+        #accessories:checked ~ .product-grid .card:not(.accessories) {
+            display: none;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            width: 225px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            display: block;
+            background-color: #eeeeee;
+        }
+
+        .card-body {
+            padding: 14px;
+        }
+
+        .category-label {
+            font-size: 12px;
+            color: #0066cc;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #222222;
+            margin-bottom: 12px;
+        }
+
+        /* Offers Table */
+        .offer-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+        }
+
+        .offer-table th,
+        .offer-table td {
+            border: 1px solid #cccccc;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .offer-table th {
+            background-color: #222222;
+            color: #ffffff;
+        }
+
+        
+        .order-form {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 6px;
+            padding: 24px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-row label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .form-row input,
+        .form-row select {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .success-msg {
+            display: none;
+            max-width: 500px;
+            margin: 0 auto 16px;
+            padding: 12px;
+            background-color: #dff0d8;
+            border: 1px solid #b2dba1;
+            color: #3c763d;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .success-msg:target {
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #222222;
+            color: #cccccc;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+
+        /* Mobile View */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar" id="home">
+        <a href="#home" class="logo">ShopEase</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#offers">Price List</a></li>
+            <li><a href="#order">Order Form</a></li>
+        </ul>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>ShopEase Product Catalog</h1>
+        <p>Simple and affordable electronics, fashion, and daily accessories.</p>
+        <a href="#products" class="btn">Browse Products</a>
+    </section>
+
+    <!-- Products Section with Pure CSS Category Filter -->
+    <section id="products" class="container">
+        <h2 class="section-title">Our Products</h2>
+
+        <input type="radio" name="cat" id="all" checked>
+        <input type="radio" name="cat" id="electronics">
+        <input type="radio" name="cat" id="fashion">
+        <input type="radio" name="cat" id="accessories">
+
+        <div class="filter-bar">
+            <label for="all">All</label>
+            <label for="electronics">Electronics</label>
+            <label for="fashion">Fashion</label>
+            <label for="accessories">Accessories</label>
+        </div>
+
+        <div class="product-grid">
+            <div class="card electronics">
+                <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80" alt="Instant Camera">
+                <div class="card-body">
+                    <div class="category-label">Electronics</div>
+                    <h3>Instant Camera</h3>
+                    <p class="price">₹3,499</p>
+                    <a href="#order" class="btn">Order Now</a>
+                </div>
+            </div>
+
+            <div class="card electronics">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Classic Wristwatch">
+                <div class="card-body">
+                    <div class="category-label">Electronics</div>
+                    <h3>Classic Wristwatch</h3>
+                    <p class="price">₹1,899</p>
+                    <a href="#order" class="btn">Order Now</a>
+                </div>
+            </div>
+
+            <div class="card fashion">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Sports Running Shoes">
+                <div class="card-body">
+                    <div class="category-label">Fashion</div>
+                    <h3>Sports Running Shoes</h3>
+                    <p class="price">₹1,499</p>
+                    <a href="#order" class="btn">Order Now</a>
+                </div>
+            </div>
+
+            <div class="card accessories">
+                <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80" alt="Black Sunglasses">
+                <div class="card-body">
+                    <div class="category-label">Accessories</div>
+                    <h3>Black Sunglasses</h3>
+                    <p class="price">₹699</p>
+                    <a href="#order" class="btn">Order Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price List Table -->
+    <section id="offers" class="container">
+        <h2 class="section-title">Product Price &amp; Discount List</h2>
+        <table class="offer-table">
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Original Price</th>
+                <th>Offer Price</th>
+            </tr>
+            <tr>
+                <td>Instant Camera</td>
+                <td>Electronics</td>
+                <td>₹4,200</td>
+                <td>₹3,499</td>
+            </tr>
+            <tr>
+                <td>Classic Wristwatch</td>
+                <td>Electronics</td>
+                <td>₹2,499</td>
+                <td>₹1,899</td>
+            </tr>
+            <tr>
+                <td>Sports Running Shoes</td>
+                <td>Fashion</td>
+                <td>₹1,999</td>
+                <td>₹1,499</td>
+            </tr>
+            <tr>
+                <td>Black Sunglasses</td>
+                <td>Accessories</td>
+                <td>₹999</td>
+                <td>₹699</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Simple Order Form -->
+    <section id="order" class="container">
+        <h2 class="section-title">Quick Order Form</h2>
+
+        <div id="ordered" class="success-msg">
+            Thank you! Your order request has been received.
+        </div>
+
+        <form action="#ordered" method="get" class="order-form">
+            <div class="form-row">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-row">
+                <label for="product">Select Product</label>
+                <select id="product" name="product">
+                    <option>Instant Camera - ₹3,499</option>
+                    <option>Classic Wristwatch - ₹1,899</option>
+                    <option>Sports Running Shoes - ₹1,499</option>
+                    <option>Black Sunglasses - ₹699</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="qty">Quantity</label>
+                <input type="number" id="qty" name="qty" value="1" min="1" max="10" required>
+            </div>
+
+            <div class="form-row">
+                <label for="address">Delivery Address</label>
+                <input type="text" id="address" name="address" placeholder="City / Hostel / Address" required>
+            </div>
+
+            <button type="submit" class="btn">Place Order</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 ShopEase | B.Tech 1st Semester HTML &amp; CSS Project</p>
+    </footer>
+
+</body>
+</html>

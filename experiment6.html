@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShopEasy - Product Page</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background-color: #f4f5f7; margin: 0; padding: 12px; }
+        .header { background-color: #222; color: #fff; text-align: center; font-size: 20px; font-weight: bold; padding: 12px 0; margin-bottom: 18px; }
+        .product-card { background-color: #fff; width: 360px; margin: 0 auto; padding: 12px; border: 1px solid #e0e0e0; border-radius: 5px; }
+        .product-img { width: 100%; height: 175px; background-color: #eee; object-fit: contain; display: block; margin-bottom: 12px; }
+        .product-title { font-size: 14px; color: #111; margin: 0 0 5px; }
+        .product-desc { font-size: 11px; color: #666; margin: 0 0 10px; }
+        .price-box { margin-bottom: 12px; }
+        .price { font-weight: 700; color: #0b6b3a; margin-right: 8px; }
+        .old-price { color: #888; text-decoration: line-through; }
+        .add-cart { width: 100%; padding: 10px; background: #0066cc; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .add-cart:hover { background: #004c99; }
+        @media (max-width: 600px) { .product-card { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="header">ShopEasy</div>
+
+    <div class="product-card">
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 175'><path d='M120 20L80 45l20 35 20-10v90h80V70l20 10 20-35-40-25h-20q-20 22-40 0z' fill='royalblue'/><text x='160' y='115' fill='white' font-family='Arial' font-size='18' text-anchor='middle'>INDIA</text></svg>" alt="Classic Cotton T-Shirt" class="product-img">
+        <h2 class="product-title">Classic Cotton T-Shirt</h2>
+        <p class="product-desc">Soft, breathable and cotton Indian T20 Jersey. Regular fit.</p>
+        <div class="price-box">
+            <span class="price">₹5,999</span>
+            <span class="old-price">₹8,999</span>
+        </div>
+        <button class="add-cart" type="button">Add to Cart</button>
+    </div>
+</body>
+</html>
